@@ -453,7 +453,7 @@ float4 mainImage(VertData v_in) : TARGET
     float fill = 0.0;
     if (abs(ratio - 1.0) >= 0.001) {
         int ns = (quality == 0) ? 6 : ((quality == 2) ? 12 : 8);
-        float nsf = (float)ns;
+        float nsf = float(ns);
         float jit = frac(hash12(floor(uv * uv_size)) + frac(t * 37.0));
         float dy = pass_dir * 0.6;
         float lr = log2(ratio);
