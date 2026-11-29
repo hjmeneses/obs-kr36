@@ -638,7 +638,7 @@ float4 mainImage(VertData v_in) : TARGET
     float ratio = z_other / z;
     float jit = hash12(floor(uv * uv_size));
     int ns = (quality == 0) ? 8 : ((quality == 2) ? 32 : 16);
-    float nsf = (float)ns;
+    float nsf = float(ns);
     bool has_streak = abs(ratio - 1.0) >= 0.001;
 
     // Franjas negras de CinemaScope: fuera de la banda central de 2.35:1 no hay imagen
