@@ -135,6 +135,12 @@ Si le das texto sólido verás solo la silueta rellena: para texto sólido usa l
 2. En **Filtro de títulos** elige tu filtro (si no aparece, **Actualizar lista**).
 3. Presiona **Reproducir**, o asigna un atajo en **Configuración → Atajos de teclado → Reproducir intro (obs-kr36)**.
 
+## macOS y Linux
+
+En macOS y Linux, OBS dibuja con OpenGL en lugar de Direct3D, y obs-shaderfilter traduce cada shader a GLSL al cargarlo. Algunas cosas que Direct3D acepta fallan en esa traducción, por ejemplo conversiones al estilo de C como `(float)x` o `pow` de un vector con un exponente que no es vector.
+
+Por eso cada shader de este repo se revisó sin abrir OBS por los dos caminos: con el mismo analizador de efectos de libobs y la misma traducción a GLSL que hace OBS, compilando el resultado con glslang (el compilador de referencia de OpenGL), y con el compilador de Direct3D de Microsoft. Todos compilan en los dos. La revisión encontró conversiones `(float)x` en los títulos voladores, que impedían cargarlos en OpenGL, y ya están corregidas. Todavía no se han probado en una Mac o en Linux de verdad; si algo se ve distinto ahí, abre un issue.
+
 ---
 
 ## English
@@ -216,6 +222,12 @@ Enable **CinemaScope 2.35:1** for black bars: the original titles were anamorphi
 3. Press **Play**, or bind **Play intro (obs-kr36)** under **Settings → Hotkeys**.
 
 Not affiliated with or endorsed by any film studio or comic publisher.
+
+### macOS and Linux
+
+On macOS and Linux, OBS draws with OpenGL instead of Direct3D, and obs-shaderfilter translates each shader to GLSL when it loads it. Some things Direct3D accepts fail in that translation, such as C-style casts like `(float)x` or `pow` of a vector with a non-vector exponent.
+
+So every shader in this repo was checked without opening OBS, both ways: with the same libobs effect parser and the same GLSL translation OBS performs, compiling the result with glslang (the OpenGL reference compiler), and with Microsoft's Direct3D compiler. They all compile on both. The check found `(float)x` casts in the flying titles that kept them from loading on OpenGL; they are fixed. They haven't been tried on a real Mac or Linux machine yet; if something looks different there, please open an issue.
 
 ## License
 
